@@ -1453,7 +1453,7 @@ internal static class SsmsProbes
         writer.WriteColumnMetadata(columns);
         writer.WriteRow(columns, new object?[]
         {
-            // RootDirectory: real ASE install path on "sqlserver" (a DEVELOP SQL Server instance), see root
+            // RootDirectory: real ASE install path on the dev ASE box, see root
             // CLAUDE.md — the one field here we actually know for a fact, instead of an empty
             // string. ErrorLogPath/MasterDBLogPath/MasterDBPath left blank rather than guessed
             // exact filenames we haven't verified (a wrong-but-plausible path is worse than an
@@ -2072,7 +2072,7 @@ internal static class SsmsProbes
     // crashed SMO later with a NullReferenceException ("Alter failed") — it apparently expects its
     // fixed set of known sp_configure properties to actually be present, not just "empty is fine".
     // So instead of fabricating guessed rows, this is the REAL sys.configurations dump (95 rows,
-    // SQL Server 2022) pulled from the actual DEVELOP SQL Server at a DEVELOP SQL Server instance — exact names,
+    // SQL Server 2022) pulled from the actual DEVELOP SQL Server instance — exact names,
     // ids, min/max, dynamic/advanced flags and descriptions, so SMO finds every property it expects.
     private static byte[] BuildConfigurationsProbeResponse()
     {
